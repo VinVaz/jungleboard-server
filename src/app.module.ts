@@ -6,9 +6,17 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './modules/user/users.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { ProvidersModule } from './modules/providers/providers.module';
+import { GamesModule } from './modules/games/games.module';
 
 @Module({
-  imports: [TypeOrmModule.forRoot(typeormConfig), UsersModule, AuthModule],
+  imports: [
+    TypeOrmModule.forRoot(typeormConfig),
+    UsersModule,
+    AuthModule,
+    ProvidersModule,
+    GamesModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
