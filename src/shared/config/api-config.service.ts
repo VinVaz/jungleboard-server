@@ -46,14 +46,12 @@ export class ApiConfigService {
     return this.getString('DATABASE_URL');
   }
 
-  // ✅ Read port from `APP_PORT`
   get app() {
     return {
-      port: parseInt(this.getString('APP_PORT'), 10),
+      port: parseInt(this.getString('PORT'), 10),
     };
   }
 
-  // ✅ Read frontend URL from `FRONTEND_URL`
   get frontendUrl() {
     return this.getString('FRONTEND_URL');
   }
