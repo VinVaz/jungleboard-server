@@ -4,11 +4,11 @@ import { Game } from './game.entity';
 import { Provider } from '../providers/provider.entity';
 import { GamesService } from './games.service';
 import { GamesController } from './games.controller';
+import { UsersModule } from '../users/users.module'; // ← ADD THIS
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Game, Provider])],
+  imports: [TypeOrmModule.forFeature([Game, Provider]), UsersModule],
   providers: [GamesService],
   controllers: [GamesController],
-  exports: [GamesService],
 })
 export class GamesModule {}

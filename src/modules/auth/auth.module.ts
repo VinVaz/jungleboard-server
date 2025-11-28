@@ -1,18 +1,28 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
+import { UsersModule } from '../users/users.module';
 import { AuthService } from './auth.service';
-import { JwtStrategy } from './jwt.strategy';
-import { UsersModule } from '../user/users.module';
 import { AuthController } from './auth.controller';
+import { JwtStrategy } from './jwt.strategy';
+import { SharedModule } from 'src/shared/shared.module';
+import { ApiConfigService } from 'src/shared/config/api-config.service';
 
 @Module({
   imports: [
+    SharedModule,
     UsersModule,
     PassportModule,
-    JwtModule.register({
-      secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: Number(process.env.JWT_EXPIRES_IN) },
+
+    JwtModule.registerAsync({
+      imports: [SharedModule],
+      inject: [ApiConfigService],
+      useFactory: (config: ApiConfigService) => ({
+        secret: config.auth.jwtSecret,
+        signOptions: {
+          expiresIn: config.auth.expiresInSeconds,
+        },
+      }),
     }),
   ],
   controllers: [AuthController],

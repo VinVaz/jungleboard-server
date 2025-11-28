@@ -4,7 +4,7 @@ import { typeormConfig } from './config/typeorm.config';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UsersModule } from './modules/user/users.module';
+import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ProvidersModule } from './modules/providers/providers.module';
 import { GamesModule } from './modules/games/games.module';
